@@ -1,0 +1,68 @@
+//Name: Shrutika Mugatkar | Roll No: 70
+//Q6. Access Control in Inheritance
+#include <iostream>
+#include <string>
+using namespace std;
+
+class Account
+{
+private:
+    int accountNo;
+protected:
+    float balance;
+public:
+    string holderName;
+
+    void setAccountNo(int no)
+    {
+        accountNo = no;
+    }
+    int getAccountNo()
+    {
+        return accountNo;
+    }
+    void setBalance(float b)
+    {
+        balance = b;
+    }
+    void displayAccount()
+    {
+        cout << "\nAccount No (via public function): " << accountNo;
+        cout << "\nHolder Name: " << holderName;
+        cout << "\nBalance: " << balance;
+    }
+};
+
+class SavingsAccount : public Account
+{
+public:
+    void accept()
+    {
+        int no;
+        float b;
+        cout << "Enter Account No: ";
+        cin >> no;
+        setAccountNo(no); // private member accessed via public function
+
+        cout << "Enter Holder Name: ";
+        cin >> holderName; // public member - direct access
+
+        cout << "Enter Balance: ";
+        cin >> b;
+        balance = b; // protected member - direct access in derived class
+
+        // accountNo = no; // ERROR - private member cannot be accessed directly
+    }
+    void display()
+    {
+        displayAccount(); // to show private member
+    }
+};
+
+int main()
+{
+    SavingsAccount s;
+    s.accept();
+    s.display();
+    return 0;
+}
