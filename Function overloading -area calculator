@@ -1,0 +1,39 @@
+//Name: Shrutika Mugatkar | Roll No: 70
+//Q7. Function Overloading - Area Calculator
+#include <iostream>
+using namespace std;
+
+float area(float side)
+{
+    return side * side; // Square
+}
+
+float area(float length, float breadth)
+{
+    return length * breadth; // Rectangle
+}
+
+double area(double radius)
+{
+    return 3.14 * radius * radius; // Circle
+}
+
+int main()
+{
+    float s, l, b;
+    double r;
+
+    cout << "Enter Side of Square: ";
+    cin >> s;
+    cout << "Area of Square: " << area(s) << endl;
+
+    cout << "Enter Length and Breadth of Rectangle: ";
+    cin >> l >> b;
+    cout << "Area of Rectangle: " << area(l, b) << endl;
+
+    cout << "Enter Radius of Circle: ";
+    cin >> r;
+    cout << "Area of Circle: " << area(r) << endl;
+
+    return 0;
+}
