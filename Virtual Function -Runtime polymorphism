@@ -1,0 +1,59 @@
+//Name: Shrutika Mugatkar | Roll No: 70
+//Q9. Virtual Function - Runtime Polymorphism
+#include <iostream>
+using namespace std;
+
+class Animal
+{
+public:
+    virtual void sound()
+    {
+        cout << "Animal makes a sound" << endl;
+    }
+};
+
+class Dog : public Animal
+{
+public:
+    void sound() override
+    {
+        cout << "Dog barks: Woof Woof!" << endl;
+    }
+};
+
+class Cat : public Animal
+{
+public:
+    void sound() override
+    {
+        cout << "Cat meows: Meow Meow!" << endl;
+    }
+};
+
+class Cow : public Animal
+{
+public:
+    void sound() override
+    {
+        cout << "Cow moos: Moo Moo!" << endl;
+    }
+};
+
+int main()
+{
+    Animal* ptr;
+    Dog d;
+    Cat c;
+    Cow cow;
+
+    ptr = &d;
+    ptr->sound();
+
+    ptr = &c;
+    ptr->sound();
+
+    ptr = &cow;
+    ptr->sound();
+
+    return 0;
+}
