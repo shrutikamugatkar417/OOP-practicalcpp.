@@ -1,0 +1,66 @@
+//Name: Shrutika Mugatkar | Roll No: 70
+//Q2. Multiple Inheritance - Academic and Sports Performance
+#include <iostream>
+#include <string>
+using namespace std;
+
+class Academic
+{
+protected:
+    int marks;
+public:
+    void acceptAcademic()
+    {
+        cout << "Enter Academic Marks (out of 100): ";
+        cin >> marks;
+    }
+    void displayAcademic()
+    {
+        cout << "\nAcademic Marks: " << marks;
+    }
+};
+
+class Sports
+{
+protected:
+    int sportsScore;
+public:
+    void acceptSports()
+    {
+        cout << "Enter Sports Score (out of 100): ";
+        cin >> sportsScore;
+    }
+    void displaySports()
+    {
+        cout << "\nSports Score: " << sportsScore;
+    }
+};
+
+class FinalResult : public Academic, public Sports
+{
+    int total;
+    float average;
+public:
+    void calculate()
+    {
+        total = marks + sportsScore;
+        average = total / 2.0;
+    }
+    void display()
+    {
+        displayAcademic();
+        displaySports();
+        cout << "\nCombined Score: " << total;
+        cout << "\nAverage: " << average;
+    }
+};
+
+int main()
+{
+    FinalResult f;
+    f.acceptAcademic();
+    f.acceptSports();
+    f.calculate();
+    f.display();
+    return 0;
+}
