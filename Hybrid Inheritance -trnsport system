@@ -1,0 +1,89 @@
+//Name: Shrutika Mugatkar | Roll No: 70
+//Q5. Hybrid Inheritance - Transport System
+#include <iostream>
+#include <string>
+using namespace std;
+
+class Vehicle
+{
+protected:
+    string vehicleNo;
+    string vehicleType;
+public:
+    void acceptVehicle()
+    {
+        cout << "Enter Vehicle No: ";
+        cin >> vehicleNo;
+        cout << "Enter Vehicle Type: ";
+        cin >> vehicleType;
+    }
+    void displayVehicle()
+    {
+        cout << "\nVehicle No: " << vehicleNo;
+        cout << "\nVehicle Type: " << vehicleType;
+    }
+};
+
+class Fare
+{
+protected:
+    float farePerKm;
+public:
+    void acceptFare()
+    {
+        cout << "Enter Fare per Km: ";
+        cin >> farePerKm;
+    }
+    void displayFare()
+    {
+        cout << "\nFare per Km: " << farePerKm;
+    }
+};
+
+class Car : public Vehicle
+{
+public:
+    void acceptCar()
+    {
+        acceptVehicle();
+    }
+    void displayCar()
+    {
+        displayVehicle();
+    }
+};
+
+class Bus : public Vehicle, public Fare
+{
+    int seats;
+public:
+    void acceptBus()
+    {
+        acceptVehicle();
+        acceptFare();
+        cout << "Enter Number of Seats: ";
+        cin >> seats;
+    }
+    void displayBus()
+    {
+        displayVehicle();
+        displayFare();
+        cout << "\nSeats: " << seats;
+    }
+};
+
+int main()
+{
+    Car car;
+    Bus bus;
+
+    cout << "--- Car Details ---\n";
+    car.acceptCar();
+    car.displayCar();
+
+    cout << "\n\n--- Bus Details ---\n";
+    bus.acceptBus();
+    bus.displayBus();
+
+    return 0;
+}
