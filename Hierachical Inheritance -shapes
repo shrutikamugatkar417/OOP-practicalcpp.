@@ -1,0 +1,63 @@
+//Name: Shrutika Mugatkar | Roll No: 70
+//Q4. Hierarchical Inheritance - Shapes
+#include <iostream>
+using namespace std;
+
+class Shape
+{
+protected:
+    float area;
+public:
+    void displayArea()
+    {
+        cout << "Area: " << area << endl;
+    }
+};
+
+class Rectangle : public Shape
+{
+    float length, breadth;
+public:
+    void accept()
+    {
+        cout << "Enter Length and Breadth: ";
+        cin >> length >> breadth;
+    }
+    void calculate()
+    {
+        area = length * breadth;
+    }
+};
+
+class Circle : public Shape
+{
+    float radius;
+public:
+    void accept()
+    {
+        cout << "Enter Radius: ";
+        cin >> radius;
+    }
+    void calculate()
+    {
+        area = 3.14 * radius * radius;
+    }
+};
+
+int main()
+{
+    Rectangle r;
+    Circle c;
+
+    cout << "--- Rectangle ---\n";
+    r.accept();
+    r.calculate();
+    r.displayArea();
+
+    cout << "--- Circle ---\n";
+    c.accept();
+    c.calculate();
+    c.displayArea();
+
+    return 0;
+}
