@@ -1,0 +1,60 @@
+//Name: Shrutika Mugatkar | Roll No: 70
+//Q10. Pure Virtual Function - Abstract Shape Class
+#include <iostream>
+using namespace std;
+
+class Shape
+{
+public:
+    virtual float area() = 0; // Pure Virtual Function
+    virtual ~Shape() {} // Virtual Destructor
+};
+
+class Rectangle : public Shape
+{
+    float length, breadth;
+public:
+    void accept()
+    {
+        cout << "Enter Length and Breadth: ";
+        cin >> length >> breadth;
+    }
+    float area() override
+    {
+        return length * breadth;
+    }
+};
+
+class Circle : public Shape
+{
+    float radius;
+public:
+    void accept()
+    {
+        cout << "Enter Radius: ";
+        cin >> radius;
+    }
+    float area() override
+    {
+        return 3.14 * radius * radius;
+    }
+};
+
+int main()
+{
+    Shape* ptr;
+    Rectangle r;
+    Circle c;
+
+    cout << "--- Rectangle ---\n";
+    r.accept();
+    ptr = &r;
+    cout << "Area of Rectangle: " << ptr->area() << endl;
+
+    cout << "--- Circle ---\n";
+    c.accept();
+    ptr = &c;
+    cout << "Area of Circle: " << ptr->area() << endl;
+
+    return 0;
+}
