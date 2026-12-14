@@ -1,0 +1,73 @@
+//Name: Shrutika Mugatkar | Roll No: 70
+//Q3. Multilevel Inheritance - Employee Hierarchy
+#include <iostream>
+#include <string>
+using namespace std;
+
+class Employee
+{
+protected:
+    int empId;
+    string name;
+public:
+    void acceptEmployee()
+    {
+        cout << "Enter Employee ID: ";
+        cin >> empId;
+        cin.ignore();
+        cout << "Enter Name: ";
+        getline(cin, name);
+    }
+    void displayEmployee()
+    {
+        cout << "\nEmployee ID: " << empId;
+        cout << "\nName: " << name;
+    }
+};
+
+class Developer : public Employee
+{
+protected:
+    string language;
+    float salary;
+public:
+    void acceptDeveloper()
+    {
+        cout << "Enter Programming Language: ";
+        getline(cin, language);
+        cout << "Enter Salary: ";
+        cin >> salary;
+    }
+    void displayDeveloper()
+    {
+        displayEmployee();
+        cout << "\nProgramming Language: " << language;
+        cout << "\nSalary: " << salary;
+    }
+};
+
+class TeamLead : public Developer
+{
+    int teamSize;
+public:
+    void acceptTeamLead()
+    {
+        acceptEmployee();
+        acceptDeveloper();
+        cout << "Enter Team Size: ";
+        cin >> teamSize;
+    }
+    void displayTeamLead()
+    {
+        displayDeveloper();
+        cout << "\nTeam Size: " << teamSize;
+    }
+};
+
+int main()
+{
+    TeamLead t;
+    t.acceptTeamLead();
+    t.displayTeamLead();
+    return 0;
+}
